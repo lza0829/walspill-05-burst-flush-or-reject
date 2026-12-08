@@ -1,0 +1,16 @@
+name: walspill
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports: ["13900:13900"]
+    environment:
+      WALSPILL_DATA: /data/store
+    volumes:
+      - ./data/store:/data/store
+  web:
+    build: ./frontend
+    ports: ["8900:80"]
+    depends_on: [api]
